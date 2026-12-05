@@ -28,7 +28,7 @@ export default function LegalScreen() {
       {doc.sections.map((s, i) => (
         <View key={s.title} style={styles.section}>
           <Text style={styles.sectionTitle}>
-            {i + 1}. {s.title}
+            {s.title}
           </Text>
           <Text style={styles.body}>{s.body}</Text>
         </View>
