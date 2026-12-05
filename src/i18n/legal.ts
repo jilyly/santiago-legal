@@ -10,97 +10,127 @@ export type LegalDoc = {
 };
 
 export const legalEn: LegalDoc = {
-  heading: 'Terms and Privacy Notice',
-  draftNote:
-    'DRAFT: this text has not been legally reviewed. A qualified person must check it before santiaGo! is released to the public.',
+  heading: 'Privacy Policy — santiaGo!',
+  draftNote: 'Last Updated: 29 November 2026 | Languages: English',
   sections: [
     {
-      title: 'What we collect',
-      body: 'Your email address, display name and the choices you make when you sign up. When you use the app we also collect the litter you log (categories, item counts, notes, photos, date and time), places you recommend, and posts or diary entries you write. Your diary is private unless you choose to publish an entry.',
+      title: '1. Data Controller',
+      body: 'santiaGo! is an independent, community-powered Camino de Santiago companion app created by a student developer based in Australia.\n\nFor users in Spain, the European Union, Australia, and worldwide, the creator of santiaGo! ("we", "us", "our") is the Data Controller responsible for your personal data.\n\nContact Email: santiago.app.founder@gmail.com',
     },
     {
-      title: 'Why we collect litter records and photos',
-      body: 'Photos and records are evidence. They let us check collections, award points, and learn where and what kind of litter is found along the Camino. A photo is evidence, not proof of an exact count.',
+      title: '2. Principles of Data Processing & Age Requirement',
+      body: 'We process personal data only to the extent strictly necessary to run the app, verify environmental cleanups, and protect our community. We comply with the EU General Data Protection Regulation (GDPR), Spain\'s Data Protection Law (LOPDGDD), and the Australian Privacy Principles (APPs).\n\n• Minimum Age: santiaGo! is intended for users aged 16 and older (or 14 and older in Spain). We do not knowingly collect data from children under 14.',
     },
     {
-      title: 'Location and timestamps',
-      body: 'We only use your GPS location if you allow it, and you can enter a place by hand instead. Location and time show where and when litter was collected. santiaGo! is designed so that other users do not see your precise location.',
+      title: '3.1 Use of the App and Website (Technical Logs)',
+      body: 'When you open the app or website, basic technical data (such as IP address, browser/device type, operating system, and access timestamps) is temporarily processed by our hosting servers to keep the app secure and prevent automated abuse.\n\n• Legal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and stable operation).\n• Retention period: Automatically cleared by our hosting provider within 7 to 30 days.',
     },
     {
-      title: 'Research and reports',
-      body: "We may combine many users' litter records to study litter patterns and write environmental reports. Reports describe groups of records and are not meant to identify you. Any separate research use of your data needs your own separate, optional permission.",
+      title: '3.2 User Account and Profile',
+      body: 'When you register an account, we collect your email address, chosen display name/username, encrypted password (we cannot read your password), registration date, and optional country or region of origin.\n\n• Legal basis: Art. 6(1)(b) GDPR (performance of a contract) and Art. 6(1)(a) GDPR (consent for optional profile details).\n• Retention period: Until you delete your account.',
     },
     {
-      title: 'What other people can see',
-      body: 'Your email address is never shown to other users. Your display name is only shown publicly if you choose that. Posts and entries you publish to Discover or the Feed can be seen by other users.',
+      title: '3.3 Rubbish Collection Logs & Environmental Credits',
+      body: 'When you log a litter cleanup, we collect the rubbish category, estimated amount, date/time, optional cleanup photo, and route location to verify your contribution, award credits, and analyse Camino waste patterns.\n\n• Legal basis: Art. 6(1)(b) GDPR (providing the credit and tracking features) and Art. 6(1)(f) GDPR (legitimate interest in environmental research and preventing duplicate/fake credits).\n• Retention period: Verified logs are kept indefinitely as de-identified environmental records. If you delete your account, your username is detached and replaced with "Former Pilgrim".',
     },
     {
-      title: 'Points and verification',
-      body: 'Points are only awarded after a collection has been reviewed. We may reject a record, ask for more information, or reverse points that were given by mistake, and we keep a record of why.',
+      title: '3.4 Location Data (GPS & Manual Entry)',
+      body: 'We only access your GPS coordinates when you actively grant device permission and use the map, log a cleanup, or suggest a bin. You can decline GPS and enter your Camino stage manually instead. We never track your location in the background.\n\n• Legal basis: Art. 6(1)(a) GDPR (explicit device permission/consent).\n• Retention period: Stored only as part of the specific cleanup log or bin pin you submit.',
     },
     {
-      title: 'Deleting your data',
-      body: 'You can ask us to delete your account and personal data. [Contact email to be added.] Before you publish anything, we will explain what happens to it if you later delete your account.',
+      title: '3.5 Community Content & Private Diaries',
+      body: '• Public Content: Approved bin locations, restaurant/place tips, Discover photos, and Pilgrim Hearth messages are visible to other pilgrims. Proposed bin changes are reviewed by the administrator before becoming public.\n• Private Diaries: Personal journal entries are private by default and visible only to you unless you explicitly choose to publish an individual entry.\n• Legal basis: Art. 6(1)(b) GDPR (running the community and diary features) and Art. 6(1)(a) GDPR (consent when publishing an entry).\n• Retention period: Until you delete the post or delete your account.',
     },
     {
-      title: 'Reporting problems',
-      body: 'You can report posts, places or bin information that is wrong or inappropriate. We review reports and may hide or remove content.',
+      title: '3.6 Getting in Touch',
+      body: 'If you email us with a question, bug report, or privacy request, we use your email address and message solely to respond to you.\n\n• Legal basis: Art. 6(1)(f) GDPR (legitimate interest in responding to user inquiries).\n• Retention period: Deleted once your inquiry is resolved (or up to 12 months if needed for privacy compliance records).',
     },
     {
-      title: 'Safety',
-      body: 'Only pick up litter you can handle safely. Never touch needles, chemicals, or broken or hazardous objects, and leave them for the local authority. Never leave the route or take risks to collect litter or earn points.',
+      title: '4. Local Storage and Cookies',
+      body: 'We do not use advertising cookies, third-party trackers, or analytics profiling. We only use strictly necessary local device storage (IndexedDB / LocalStorage) to keep you logged in and save your rubbish logs and route maps when you are offline without mobile signal.\n\n• Legal basis: Art. 6(1)(f) GDPR (strictly necessary technical operation).',
     },
     {
-      title: 'Using santiaGo! fairly',
-      body: 'Be respectful. Do not post harmful, false or private information about other people, and do not submit fake or duplicate litter records. We may remove content or accounts that break these rules.',
+      title: '5. Hosting, Infrastructure, and International Transfers',
+      body: 'santiaGo! runs on a $0 budget using free-tier cloud infrastructure (Supabase) with servers located in West EU (Ireland). Our providers process data under strict Data Processing Agreements (Art. 28 GDPR). Where data is processed outside Europe or Australia, transfers are protected by EU Standard Contractual Clauses (Art. 46(2)(c) GDPR).',
+    },
+    {
+      title: '6. Your Rights as a Data Subject',
+      body: 'Under GDPR, Spanish law (LOPDGDD), and Australian privacy rules, you have the right to:\n\n• Access (Art. 15 GDPR): Request a copy of the personal data we hold about you.\n• Rectification (Art. 16 GDPR): Correct inaccurate profile or log details in your app settings.\n• Erasure / "Right to be Forgotten" (Art. 17 GDPR): Delete your account anytime in your settings or by emailing us. Your email, credentials, and private diaries are permanently erased; past public logs and bin pins are anonymised under "Former Pilgrim".\n• Restriction & Objection (Arts. 18 & 21 GDPR): Ask us to restrict or stop certain data processing.\n• Data Portability (Art. 20 GDPR): Receive your personal records in a machine-readable format (CSV/JSON).\n• Withdraw Consent (Art. 7(3) GDPR): Turn off GPS/camera permissions or unpublish diary entries at any time.\n\nTo exercise your rights: Email santiago.app.founder@gmail.com. We will respond within 30 days.',
+    },
+    {
+      title: '7. Right to File a Complaint',
+      body: 'If you believe your privacy rights have been breached, you can lodge a complaint with your national supervisory authority:\n\n• In Spain: Agencia Española de Protección de Datos (AEPD) — www.aepd.es\n• In Australia: Office of the Australian Information Commissioner (OAIC) — www.oaic.gov.au\n• In the EU / UK / Worldwide: Your local Data Protection Authority.',
+    },
+    {
+      title: '8. Data Security & Honest Limitations',
+      body: 'We protect your data using encrypted connections (HTTPS/TLS), encrypted password hashing, server-side input validation, and database Row Level Security (RLS) so users can only access their own private records. Because santiaGo! is a $0 student project without 24/7 enterprise monitoring, please do not store sensitive medical, financial, or confidential personal information in your diary.',
+    },
+    {
+      title: '9. Changes to This Privacy Policy',
+      body: 'We may update this policy as santiaGo! grows. The latest version will always be available inside the app, and we will notify registered users of any major changes.',
     },
   ],
 };
 
 export const legalEs: LegalDoc = {
-  heading: 'Términos y Aviso de Privacidad',
-  draftNote:
-    'BORRADOR: este texto no ha sido revisado legalmente. Una persona cualificada debe revisarlo antes de lanzar santiaGo! al público.',
+  heading: 'Política de Privacidad — santiaGo!',
+  draftNote: 'Última actualización: 29 de noviembre de 2026 | Idiomas: Español',
   sections: [
     {
-      title: 'Qué datos recogemos',
-      body: 'Tu correo electrónico, tu nombre para mostrar y las opciones que eliges al registrarte. Cuando usas la aplicación también recogemos la basura que registras (categorías, cantidades, notas, fotos, fecha y hora), los lugares que recomiendas y las publicaciones o entradas de diario que escribes. Tu diario es privado salvo que decidas publicar una entrada.',
+      title: '1. Responsable del Tratamiento',
+      body: 'santiaGo! es una aplicación independiente y comunitaria para el Camino de Santiago creada por un estudiante desarrollador con sede en Australia.\n\nPara los usuarios en España, la Unión Europea, Australia y el resto del mundo, el creador de santiaGo! ("nosotros", "nos", "nuestro") es el Responsable del Tratamiento de sus datos personales.\n\nCorreo electrónico de contacto: santiago.app.founder@gmail.com',
     },
     {
-      title: 'Por qué recogemos registros de basura y fotos',
-      body: 'Las fotos y los registros son pruebas. Nos permiten comprobar las recogidas, conceder puntos y saber dónde y qué tipo de basura se encuentra en el Camino. Una foto es una prueba, no una garantía de la cantidad exacta.',
+      title: '2. Principios del Tratamiento de Datos y Edad Mínima',
+      body: 'Tratamos los datos personales únicamente en la medida estrictamente necesaria para hacer funcionar la aplicación, verificar las limpiezas ambientales y proteger a nuestra comunidad. Cumplimos con el Reglamento General de Protección de Datos de la UE (RGPD), la Ley Orgánica de Protección de Datos Personales y garantía de los derechos digitales de España (LOPDGDD) y los Principios de Privacidad de Australia (APPs).\n\n• Edad mínima: santiaGo! está dirigida a usuarios mayores de 16 años (o mayores de 14 años en España). No recopilamos conscientemente datos de menores de 14 años.',
     },
     {
-      title: 'Ubicación y marcas de tiempo',
-      body: 'Solo usamos tu ubicación GPS si lo permites, y puedes indicar un lugar a mano. La ubicación y la hora muestran dónde y cuándo se recogió la basura. santiaGo! está diseñada para que otros usuarios no vean tu ubicación exacta.',
+      title: '3.1 Uso de la Aplicación y del Sitio Web (Registros Técnicos)',
+      body: 'Cuando abres la aplicación o el sitio web, nuestros servidores de alojamiento procesan temporalmente datos técnicos básicos (como la dirección IP, el tipo de navegador o dispositivo, el sistema operativo y las marcas de tiempo de acceso) para mantener la seguridad de la aplicación y evitar abusos automatizados.\n\n• Base jurídica: Art. 6(1)(f) RGPD (interés legítimo en un funcionamiento seguro y estable).\n• Plazo de conservación: Eliminados automáticamente por nuestro proveedor de alojamiento en un plazo de 7 a 30 días.',
     },
     {
-      title: 'Investigación e informes',
-      body: 'Podemos combinar los registros de muchos usuarios para estudiar patrones de basura y redactar informes medioambientales. Los informes describen grupos de registros y no pretenden identificarte. Cualquier uso de tus datos para una investigación aparte requiere tu permiso propio y voluntario.',
+      title: '3.2 Cuenta de Usuario y Perfil',
+      body: 'Al registrar una cuenta, recopilamos tu dirección de correo electrónico, el nombre visible o nombre de usuario elegido, tu contraseña cifrada (no podemos leer tu contraseña), la fecha de registro y, de forma opcional, tu país o región de origen.\n\n• Base jurídica: Art. 6(1)(b) RGPD (ejecución de un contrato) y Art. 6(1)(a) RGPD (consentimiento para los datos opcionales del perfil).\n• Plazo de conservación: Hasta que elimines tu cuenta.',
     },
     {
-      title: 'Qué pueden ver los demás',
-      body: 'Tu correo electrónico nunca se muestra a otros usuarios. Tu nombre para mostrar solo es público si tú lo eliges. Las publicaciones y entradas que publiques en Descubrir o en la Comunidad pueden verlas otros usuarios.',
+      title: '3.3 Registros de Recogida de Basura y Créditos Ambientales',
+      body: 'Cuando registras una limpieza de residuos, recopilamos la categoría de basura, la cantidad estimada, la fecha y hora, una foto opcional de la limpieza y la ubicación en la ruta para verificar tu contribución, otorgar créditos y analizar los patrones de residuos en el Camino.\n\n• Base jurídica: Art. 6(1)(b) RGPD (prestación de las funciones de créditos y seguimiento) y Art. 6(1)(f) RGPD (interés legítimo en la investigación ambiental y la prevención de créditos duplicados o falsos).\n• Plazo de conservación: Los registros verificados se conservan indefinidamente como registros ambientales anonimizados. Si eliminas tu cuenta, tu nombre de usuario se desvincula y se sustituye por "Antiguo Peregrino".',
     },
     {
-      title: 'Puntos y verificación',
-      body: 'Los puntos solo se conceden después de revisar una recogida. Podemos rechazar un registro, pedir más información o retirar puntos concedidos por error, y guardamos el motivo.',
+      title: '3.4 Datos de Ubicación (GPS y Entrada Manual)',
+      body: 'Solo accedemos a tus coordenadas GPS cuando otorgas permiso activo en tu dispositivo y utilizas el mapa, registras una limpieza o sugieres una papelera. Puedes rechazar el GPS e introducir tu etapa del Camino manualmente. Nunca rastreamos tu ubicación en segundo plano.\n\n• Base jurídica: Art. 6(1)(a) RGPD (permiso/consentimiento explícito del dispositivo).\n• Plazo de conservación: Se almacena únicamente como parte del registro de limpieza o punto de papelera específico que envíes.',
     },
     {
-      title: 'Eliminar tus datos',
-      body: 'Puedes pedirnos que eliminemos tu cuenta y tus datos personales. [Correo de contacto por añadir.] Antes de que publiques algo, te explicaremos qué ocurre con ello si más tarde eliminas tu cuenta.',
+      title: '3.5 Contenido Comunitario y Diarios Privados',
+      body: '• Contenido público: Las ubicaciones de papeleras aprobadas, recomendaciones de restaurantes o lugares, fotos en Descubrir y mensajes en el Hogar del Peregrino son visibles para otros peregrinos. Los cambios propuestos en papeleras son revisados por el administrador antes de hacerse públicos.\n• Diarios privados: Las entradas del diario personal son privadas por defecto y solo tú puedes verlas, a menos que decidas explícitamente publicar una entrada individual.\n• Base jurídica: Art. 6(1)(b) RGPD (funcionamiento de las funciones comunitarias y de diario) y Art. 6(1)(a) RGPD (consentimiento al publicar una entrada).\n• Plazo de conservación: Hasta que elimines la publicación o elimines tu cuenta.',
     },
     {
-      title: 'Informar de problemas',
-      body: 'Puedes denunciar publicaciones, lugares o información de papeleras que sean incorrectos o inapropiados. Revisamos las denuncias y podemos ocultar o eliminar contenido.',
+      title: '3.6 Contacto y Consultas',
+      body: 'Si nos envías un correo electrónico con una pregunta, un informe de error o una solicitud de privacidad, utilizamos tu dirección de correo electrónico y tu mensaje únicamente para responderte.\n\n• Base jurídica: Art. 6(1)(f) RGPD (interés legítimo en responder a las consultas de los usuarios).\n• Plazo de conservación: Se eliminan una vez resuelta tu consulta (o hasta 12 meses si es necesario para registros de cumplimiento de privacidad).',
     },
     {
-      title: 'Seguridad',
-      body: 'Recoge solo la basura que puedas manejar con seguridad. No toques jeringuillas, productos químicos ni objetos rotos o peligrosos, y avisa a la autoridad local. Nunca te salgas de la ruta ni corras riesgos para recoger basura o ganar puntos.',
+      title: '4. Almacenamiento Local y Cookies',
+      body: 'No utilizamos cookies publicitarias, rastreadores de terceros ni perfiles analíticos. Solo empleamos almacenamiento local estrictamente necesario en el dispositivo (IndexedDB / LocalStorage) para mantener tu sesión iniciada y guardar tus registros de basura y mapas de ruta cuando estés sin conexión o sin cobertura móvil.\n\n• Base jurídica: Art. 6(1)(f) RGPD (funcionamiento técnico estrictamente necesario).',
     },
     {
-      title: 'Uso justo de santiaGo!',
-      body: 'Sé respetuoso. No publiques información dañina, falsa o privada sobre otras personas, ni envíes registros de basura falsos o duplicados. Podemos eliminar contenido o cuentas que incumplan estas normas.',
+      title: '5. Alojamiento, Infraestructura y Transferencias Internacionales',
+      body: 'santiaGo! funciona con un presupuesto de 0 $ utilizando infraestructura en la nube gratuita (Supabase) con servidores ubicados en Europa Occidental (Irlanda). Nuestros proveedores tratan los datos bajo estrictos Acuerdos de Encargo del Tratamiento (Art. 28 RGPD). Cuando los datos se tratan fuera de Europa o Australia, las transferencias están protegidas por Cláusulas Contractuales Tipo de la UE (Art. 46(2)(c) RGPD).',
+    },
+    {
+      title: '6. Tus Derechos como Interesado',
+      body: 'De acuerdo con el RGPD, la legislación española (LOPDGDD) y las normas de privacidad australianas, tienes derecho a:\n\n• Acceso (Art. 15 RGPD): Solicitar una copia de los datos personales que conservamos sobre ti.\n• Rectificación (Art. 16 RGPD): Corregir datos inexactos de tu perfil o registros en los ajustes de la aplicación.\n• Supresión / "Derecho al Olvido" (Art. 17 RGPD): Eliminar tu cuenta en cualquier momento desde los ajustes o escribiéndonos por correo electrónico. Tu correo, credenciales y diarios privados se borran de forma permanente; los registros públicos anteriores y los puntos de papeleras se anonimizan bajo "Antiguo Peregrino".\n• Limitación y Oposición (Arts. 18 y 21 RGPD): Solicitar que limitemos o detengamos determinados tratamientos de datos.\n• Portabilidad de los Datos (Art. 20 RGPD): Recibir tus registros personales en un formato legible por máquina (CSV/JSON).\n• Retirar el Consentimiento (Art. 7(3) RGPD): Desactivar los permisos de GPS o cámara, o despublicar entradas del diario en cualquier momento.\n\nPara ejercer tus derechos: Escribe a santiago.app.founder@gmail.com. Responderemos en un plazo de 30 días.',
+    },
+    {
+      title: '7. Derecho a Presentar una Reclamación',
+      body: 'Si consideras que se han vulnerado tus derechos de privacidad, puedes presentar una reclamación ante tu autoridad nacional de control:\n\n• En España: Agencia Española de Protección de Datos (AEPD) — www.aepd.es\n• En Australia: Oficina del Comisionado de Información de Australia (OAIC) — www.oaic.gov.au\n• En la UE / Reino Unido / Resto del mundo: Tu autoridad local de protección de datos.',
+    },
+    {
+      title: '8. Seguridad de los Datos y Limitaciones Honestas',
+      body: 'Protegemos tus datos mediante conexiones cifradas (HTTPS/TLS), hash de contraseñas cifrado, validación de entradas en el servidor y seguridad a nivel de fila en la base de datos (RLS) para que cada usuario solo pueda acceder a sus propios registros privados. Dado que santiaGo! es un proyecto estudiantil con presupuesto de 0 $ sin supervisión empresarial 24/7, por favor no almacenes información médica, financiera ni datos personales confidenciales en tu diario.',
+    },
+    {
+      title: '9. Cambios en esta Política de Privacidad',
+      body: 'Podemos actualizar esta política a medida que santiaGo! crezca. La última versión estará siempre disponible dentro de la aplicación y notificaremos a los usuarios registrados cualquier cambio importante.',
     },
   ],
 };
