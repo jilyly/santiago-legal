@@ -375,9 +375,6 @@ const en = {
   chatRules:
     'Messages are private between you and your friend. If you report a message, the team can read that message. Never share your address or other private details.',
   newBadge: 'new',
-  termsUpdatedTitle: 'We updated our Terms and Privacy Notice',
-  termsUpdatedIntro:
-    'Please read the new version and accept it to keep using santiaGo!',
 };
 
 export default en;

@@ -378,9 +378,6 @@ const es: typeof en = {
   chatRules:
     'Los mensajes son privados entre tu amigo y tú. Si denuncias un mensaje, el equipo puede leer ese mensaje. Nunca compartas tu dirección ni otros datos privados.',
   newBadge: 'nuevo',
-  termsUpdatedTitle: 'Hemos actualizado los Términos y el Aviso de Privacidad',
-  termsUpdatedIntro:
-    'Lee la nueva versión y acéptala para seguir usando santiaGo!',
 };
 
 export default es;
