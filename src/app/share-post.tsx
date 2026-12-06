@@ -7,6 +7,7 @@ import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../auth';
 import BackButton from '../components/BackButton';
+import CaminoPicker from '../components/CaminoPicker';
 import CheckRow from '../components/CheckRow';
 import FormField from '../components/FormField';
 import { enqueuePost, loadDiscoverOutbox } from '../discover/store';
@@ -177,6 +178,7 @@ export default function SharePostScreen() {
             maxLength={1500}
             style={{ minHeight: 110, textAlignVertical: 'top' }}
           />
+          <CaminoPicker value={placeText} onChange={setPlaceText} />
           <FormField
             label={t('postPlaceLabel')}
             value={placeText}

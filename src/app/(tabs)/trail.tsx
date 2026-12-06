@@ -3,22 +3,40 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { loadRoutes, RouteInfo } from '../../bins/store';
 import ScreenShell from '../../components/ScreenShell';
+import { useCamino } from '../../data/useCamino';
 import { useLanguage } from '../../i18n';
 import { colors } from '../../theme';
 
 export default function TrailScreen() {
   const { t } = useLanguage();
   const router = useRouter();
+  const { route, start, reload } = useCamino();
   const [routes, setRoutes] = useState<RouteInfo[]>([]);
 
   useFocusEffect(
     useCallback(() => {
+      reload();
       loadRoutes().then((r) => setRoutes(r.routes));
-    }, [])
+    }, [reload])
   );
 
   return (
     <ScreenShell title="santiaGo!" subtitle={t('tagline')}>
+      <View style={styles.camino}>
+        <Text style={styles.caminoLabel}>{t('yourCaminoTitle')}</Text>
+        {route ? (
+          <Text style={styles.caminoValue}>
+            {route}
+            {start ? `\n${t('startingAt')} ${start}` : ''}
+          </Text>
+        ) : (
+          <Text style={styles.note}>{t('chooseRouteIntro')}</Text>
+        )}
+        <Pressable onPress={() => router.push('/choose-route')}>
+          <Text style={styles.link}>{route ? t('changeRoute') : t('chooseYourCamino')}</Text>
+        </Pressable>
+      </View>
+
       <Pressable style={styles.button} onPress={() => router.push('/log-litter')}>
         <Text style={styles.buttonText}>{t('logLitter')}</Text>
       </Pressable>
@@ -55,6 +73,17 @@ export default function TrailScreen() {
 }
 
 const styles = StyleSheet.create({
+  camino: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 14,
+    marginBottom: 14,
+  },
+  caminoLabel: { fontSize: 12, fontWeight: '800', color: colors.muted },
+  caminoValue: { fontSize: 18, fontWeight: '800', color: colors.forest, marginTop: 4, lineHeight: 25 },
+  link: { color: colors.terracotta, fontWeight: '700', marginTop: 8 },
   button: {
     backgroundColor: colors.terracotta,
     padding: 20,

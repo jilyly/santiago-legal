@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../../auth';
 import { useProfile } from '../../auth/useProfile';
+import { useBadges } from '../../badges/BadgeProvider';
+import Dot from '../../components/Dot';
 import LanguagePicker from '../../components/LanguagePicker';
 import ScreenShell from '../../components/ScreenShell';
 import { useLanguage } from '../../i18n';
@@ -13,13 +15,15 @@ export default function ProfileScreen() {
   const { t } = useLanguage();
   const { session, signOut } = useAuth();
   const { profile, reload } = useProfile();
+  const { counts, refresh } = useBadges();
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       reload();
-    }, [reload])
+      refresh();
+    }, [reload, refresh])
   );
 
   useEffect(() => {
@@ -34,6 +38,7 @@ export default function ProfileScreen() {
     .trim()
     .charAt(0)
     .toUpperCase();
+  const friendDot = counts.friend_requests + counts.unread_messages > 0;
 
   return (
     <ScreenShell title={t('tabProfile')} subtitle={t('profileSubtitle')}>
@@ -50,13 +55,19 @@ export default function ProfileScreen() {
           <Pressable style={styles.primary} onPress={() => router.push('/edit-profile')}>
             <Text style={styles.primaryText}>{t('editProfile')}</Text>
           </Pressable>
+
+          <Pressable
+            style={[styles.outline, styles.rowBtn]}
+            onPress={() => router.push('/friends')}>
+            <Text style={styles.outlineText}>💬 {t('friendsEntry')}</Text>
+            {friendDot ? <Dot size={12} /> : null}
+          </Pressable>
+
           <Pressable style={styles.outline} onPress={() => router.push('/settings')}>
             <Text style={styles.outlineText}>{t('settingsTitle')}</Text>
           </Pressable>
-                    <Pressable style={styles.outline} onPress={() => router.push('/friends')}>
-            <Text style={styles.outlineText}>💬 {t('friendsEntry')}</Text>
-          </Pressable>
-                    {isAdmin ? (
+
+          {isAdmin ? (
             <>
               <Pressable style={styles.outline} onPress={() => router.push('/admin')}>
                 <Text style={styles.outlineText}>Admin dashboard</Text>
@@ -64,17 +75,18 @@ export default function ProfileScreen() {
               <Pressable style={styles.outline} onPress={() => router.push('/admin-moderation')}>
                 <Text style={styles.outlineText}>Moderation</Text>
               </Pressable>
-                            <Pressable style={styles.outline} onPress={() => router.push('/admin-bins')}>
+              <Pressable style={styles.outline} onPress={() => router.push('/admin-bins')}>
                 <Text style={styles.outlineText}>Bin reports</Text>
               </Pressable>
               <Pressable style={styles.outline} onPress={() => router.push('/admin-routes')}>
                 <Text style={styles.outlineText}>Routes and tips</Text>
               </Pressable>
-                            <Pressable style={styles.outline} onPress={() => router.push('/admin-bin-list')}>
+              <Pressable style={styles.outline} onPress={() => router.push('/admin-bin-list')}>
                 <Text style={styles.outlineText}>Manage bins</Text>
               </Pressable>
             </>
           ) : null}
+
           <Pressable style={styles.outline} onPress={signOut}>
             <Text style={styles.outlineText}>{t('signOut')}</Text>
           </Pressable>
@@ -126,5 +138,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 10,
   },
+  rowBtn: { flexDirection: 'row', justifyContent: 'center', gap: 10 },
   outlineText: { color: colors.forest, fontSize: 17, fontWeight: '700' },
 });

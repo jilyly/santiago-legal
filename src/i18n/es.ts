@@ -378,6 +378,23 @@ const es: typeof en = {
   chatRules:
     'Los mensajes son privados entre tu amigo y tú. Si denuncias un mensaje, el equipo puede leer ese mensaje. Nunca compartas tu dirección ni otros datos privados.',
   newBadge: 'nuevo',
+    chooseRouteTitle: '¿Qué Camino vas a hacer?',
+  chooseRouteIntro: 'Elige tu ruta. Puedes cambiarla más tarde.',
+  routeOther: 'Otro / no estoy seguro',
+  chooseStartTitle: '¿Dónde empiezas?',
+  chooseStartIntro: 'Elige tu punto de partida en esta ruta.',
+  startNotSure: 'Aún no lo sé',
+  caminoMajorNote:
+    'Solo las localidades principales y los puntos de partida habituales. No es una lista oficial de etapas.',
+  yourCaminoTitle: 'Tu Camino',
+  changeRoute: 'Cambiar',
+  startingAt: 'Saliendo de',
+  chooseYourCamino: 'Elige tu Camino',
+  caminoLocation: '¿En qué punto del Camino?',
+  chooseCaminoPlace: 'Elige un lugar del Camino',
+  wholeRoute: 'En cualquier punto de esta ruta',
+  clearChoice: 'Borrar',
+  closeBtn: 'Cerrar',
 };
 
 export default es;

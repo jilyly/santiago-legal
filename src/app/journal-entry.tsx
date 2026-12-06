@@ -5,6 +5,7 @@ import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../auth';
 import BackButton from '../components/BackButton';
+import CaminoPicker from '../components/CaminoPicker';
 import FormField from '../components/FormField';
 import { useLanguage } from '../i18n';
 import { deleteEntry, getEntry, JPhoto, saveEntry } from '../journal/store';
@@ -150,6 +151,7 @@ export default function JournalEntryScreen() {
         onChangeText={setDate}
         autoCapitalize="none"
       />
+      <CaminoPicker value={place} onChange={setPlace} />
       <FormField
         label={t('journalPlaceLabel')}
         value={place}

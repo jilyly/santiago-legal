@@ -3,17 +3,18 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAuth } from '../../auth';
+import CaminoPicker from '../../components/CaminoPicker';
 import CheckRow from '../../components/CheckRow';
 import ScreenShell from '../../components/ScreenShell';
 import {
-    addToOutbox,
-    cacheFeed,
-    discardOutgoing,
-    FeedPost,
-    flushOutbox,
-    loadCachedFeed,
-    loadOutbox,
-    Outgoing,
+  addToOutbox,
+  cacheFeed,
+  discardOutgoing,
+  FeedPost,
+  flushOutbox,
+  loadCachedFeed,
+  loadOutbox,
+  Outgoing,
 } from '../../hearth/store';
 import { TKey, useLanguage } from '../../i18n';
 import { supabase } from '../../lib/supabase';
@@ -156,14 +157,7 @@ export default function FeedScreen() {
             maxLength={500}
             style={[styles.input, { minHeight: 90, textAlignVertical: 'top' }]}
           />
-          <TextInput
-            value={tag}
-            onChangeText={setTag}
-            placeholder={t('feedTag')}
-            placeholderTextColor={colors.muted}
-            maxLength={60}
-            style={styles.input}
-          />
+          <CaminoPicker value={tag} onChange={setTag} />
           <CheckRow checked={anonymous} onChange={setAnonymous} label={t('feedAnonymous')} />
           <Text style={styles.rules}>{t('feedRules')}</Text>
           <Pressable

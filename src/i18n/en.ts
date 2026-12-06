@@ -375,6 +375,23 @@ const en = {
   chatRules:
     'Messages are private between you and your friend. If you report a message, the team can read that message. Never share your address or other private details.',
   newBadge: 'new',
+    chooseRouteTitle: 'Which Camino are you walking?',
+  chooseRouteIntro: 'Pick your route. You can change it later.',
+  routeOther: 'Other / not sure',
+  chooseStartTitle: 'Where do you start?',
+  chooseStartIntro: 'Pick your starting point on this route.',
+  startNotSure: "I'm not sure yet",
+  caminoMajorNote:
+    'Major towns and common starting points only. This is not an official stage list.',
+  yourCaminoTitle: 'Your Camino',
+  changeRoute: 'Change',
+  startingAt: 'Starting at',
+  chooseYourCamino: 'Choose your Camino',
+  caminoLocation: 'Where on the Camino?',
+  chooseCaminoPlace: 'Choose a place on the Camino',
+  wholeRoute: 'Anywhere on this route',
+  clearChoice: 'Clear',
+  closeBtn: 'Close',
 };
 
 export default en;

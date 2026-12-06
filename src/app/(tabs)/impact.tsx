@@ -2,6 +2,8 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../../auth';
+import { useBadges } from '../../badges/BadgeProvider';
+import Dot from '../../components/Dot';
 import Leaderboard from '../../components/Leaderboard';
 import ScreenShell from '../../components/ScreenShell';
 import { TKey, useLanguage } from '../../i18n';
@@ -21,6 +23,7 @@ type Row = {
   id: string;
   collected_at: string;
   status: string;
+  seen_status: string | null;
   review_note: string | null;
   collection_items: { quantity: number }[];
   collection_photos: { storage_path: string }[];
@@ -33,10 +36,13 @@ const STATUS_KEYS: Record<string, TKey> = {
   needs_info: 'statusNeedsInfo',
 };
 
+const DECIDED = ['verified', 'rejected', 'needs_info'];
+
 export default function ImpactScreen() {
   const { t } = useLanguage();
   const { session } = useAuth();
   const { queued, syncing, syncNow, refresh, version } = useSync();
+  const { refresh: refreshBadges } = useBadges();
   const router = useRouter();
   const [stats, setStats] = useState<Stats | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
@@ -48,7 +54,7 @@ export default function ImpactScreen() {
       supabase
         .from('collections')
         .select(
-          'id, collected_at, status, review_note, collection_items(quantity), collection_photos(storage_path)'
+          'id, collected_at, status, seen_status, review_note, collection_items(quantity), collection_photos(storage_path)'
         )
         .order('collected_at', { ascending: false })
         .limit(20),
@@ -62,6 +68,16 @@ export default function ImpactScreen() {
       refresh();
       load();
     }, [refresh, load])
+  );
+
+  // When you leave this screen, the changes you just saw stop showing as new.
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        if (!session) return;
+        supabase.rpc('mark_collections_seen').then(() => refreshBadges());
+      };
+    }, [session, refreshBadges])
   );
 
   function confirmDiscard(id: string) {
@@ -97,6 +113,7 @@ export default function ImpactScreen() {
             const paths = r.collection_photos.map((p) => p.storage_path);
             if (paths.length > 0) await supabase.storage.from('evidence').remove(paths);
             await load();
+            refreshBadges();
           },
         },
       ]
@@ -185,27 +202,33 @@ export default function ImpactScreen() {
         <Text style={styles.note}>{t('noCollections')}</Text>
       ) : null}
 
-      {rows.map((r) => (
-        <View key={r.id} style={styles.row}>
-          <Text style={styles.rowTitle}>
-            {r.collection_items.reduce((n, i) => n + i.quantity, 0)} {t('itemsWord')} ·{' '}
-            {new Date(r.collected_at).toLocaleDateString()}
-          </Text>
-          <Text style={[styles.status, r.status === 'verified' && { color: colors.forest }]}>
-            {t(STATUS_KEYS[r.status] ?? 'statusPending')}
-          </Text>
-          {r.review_note ? <Text style={styles.noteSmall}>{r.review_note}</Text> : null}
-                    {r.status === 'needs_info' || r.status === 'rejected' ? (
-            <Pressable
-              onPress={() => router.push({ pathname: '/edit-log', params: { id: r.id } })}>
-              <Text style={[styles.link, { marginTop: 10 }]}>{t('editLog')}</Text>
+      {rows.map((r) => {
+        const fresh = DECIDED.includes(r.status) && r.seen_status !== r.status;
+        return (
+          <View key={r.id} style={[styles.row, fresh && styles.rowFresh]}>
+            <View style={styles.rowHead}>
+              {fresh ? <Dot size={12} style={{ marginRight: 8 }} /> : null}
+              <Text style={styles.rowTitle}>
+                {r.collection_items.reduce((n, i) => n + i.quantity, 0)} {t('itemsWord')} ·{' '}
+                {new Date(r.collected_at).toLocaleDateString()}
+              </Text>
+            </View>
+            <Text style={[styles.status, r.status === 'verified' && { color: colors.forest }]}>
+              {t(STATUS_KEYS[r.status] ?? 'statusPending')}
+            </Text>
+            {r.review_note ? <Text style={styles.noteSmall}>{r.review_note}</Text> : null}
+            {r.status === 'needs_info' || r.status === 'rejected' ? (
+              <Pressable
+                onPress={() => router.push({ pathname: '/edit-log', params: { id: r.id } })}>
+                <Text style={[styles.link, { marginTop: 10 }]}>{t('editLog')}</Text>
+              </Pressable>
+            ) : null}
+            <Pressable onPress={() => confirmDelete(r)}>
+              <Text style={[styles.linkDanger, { marginTop: 10 }]}>{t('deleteCollection')}</Text>
             </Pressable>
-          ) : null}
-          <Pressable onPress={() => confirmDelete(r)}>
-            <Text style={[styles.linkDanger, { marginTop: 10 }]}>{t('deleteCollection')}</Text>
-          </Pressable>
-        </View>
-      ))}
+          </View>
+        );
+      })}
     </ScreenShell>
   );
 }
@@ -253,7 +276,9 @@ const styles = StyleSheet.create({
     padding: 14,
     marginBottom: 10,
   },
+  rowFresh: { borderColor: '#E53935' },
   rowQueued: { borderColor: colors.terracotta },
+  rowHead: { flexDirection: 'row', alignItems: 'center' },
   rowTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
   status: { marginTop: 4, color: colors.muted, fontWeight: '600' },
   queued: { marginTop: 4, color: colors.terracotta, fontWeight: '700' },
