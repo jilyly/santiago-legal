@@ -8,75 +8,559 @@
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 780px; margin: 40px auto; padding: 0 20px; color: #222; background: #faf9f5; }
     h1 { color: #1b4332; margin-bottom: 6px; }
     h2 { color: #2d6a4f; margin-top: 0; font-size: 1.2rem; }
-    .meta { color: #555; font-size: 0.9rem; margin-bottom: 24px; }
+    .meta { color: #555; font-size: 0.9rem; margin-bottom: 20px; }
     .box { background: #fff; padding: 20px 24px; border-radius: 12px; border: 1px solid #e5e5e0; margin-bottom: 16px; }
     ul { padding-left: 20px; margin: 8px 0 0; }
     li { margin-bottom: 6px; }
     a { color: #2d6a4f; }
+    .lang-bar { margin-bottom: 24px; background: #fff; padding: 12px 16px; border-radius: 10px; border: 1px solid #e5e5e0; display: inline-block; }
   </style>
 </head>
 <body>
-  <h1>Terms of Service — santiaGo!</h1>
-  <p class="meta">Last Updated: 29 November 2026 | Languages: English &amp; Español</p>
+  <h1 id="pageTitle">Terms of Service — santiaGo!</h1>
+  <p class="meta" id="pageMeta">Last Updated: 29 November 2026 | Languages: English, Español, 中文, 한국어, Português, Deutsch, Italiano, Français</p>
 
-  <div class="box">
-    <h2>1. Acceptance of Terms</h2>
-    <p>Welcome to santiaGo! ("the App"), a free, community-powered Camino de Santiago companion created by an independent student developer in Australia. By creating an account or using the App, you agree to follow these Terms of Service and our <a href="./privacy.html">Privacy Policy</a>. If you do not agree, please do not use the App.</p>
+  <div class="lang-bar">
+    <label for="langSelect" style="font-weight: bold; color: #1b4332;">Language / Idioma / 语言: </label>
+    <select id="langSelect" onchange="switchLanguage(this.value)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; background: #faf9f5; font-size: 1rem;">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="zh">中文 (Chinese)</option>
+      <option value="ko">한국어 (Korean)</option>
+      <option value="pt">Português</option>
+      <option value="de">Deutsch (German)</option>
+      <option value="it">Italiano</option>
+      <option value="fr">Français (French)</option>
+    </select>
   </div>
 
-  <div class="box">
-    <h2>2. Eligibility (Age Requirement)</h2>
-    <p>You must be at least 16 years old (or 14 years old in Spain) to create an account and use santiaGo!. By registering, you confirm that you meet this age requirement.</p>
+  <!-- ==================== 1. ENGLISH ==================== -->
+  <div id="content-en" style="display: block;">
+    <div class="box">
+      <h2>1. Acceptance of Terms</h2>
+      <p>Welcome to santiaGo! ("the App"), a free, community-powered Camino de Santiago companion created by an independent student developer in Australia. By creating an account or using the App, you agree to follow these Terms of Service and our <a href="./privacy.html">Privacy Policy</a>. If you do not agree, please do not use the App.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Eligibility (Age Requirement)</h2>
+      <p>You must be at least 16 years old (or 14 years old in Spain) to create an account and use santiaGo!. By registering, you confirm that you meet this age requirement.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. Safety Disclaimers (Important for Pilgrims)</h2>
+      <ul>
+        <li><strong>Route &amp; Map Information:</strong> Route notes, bin locations, and restaurant tips are community-sourced and may be incomplete or out of date. santiaGo! is a companion tool, not an official navigation or emergency service. Always follow official Camino waymarkers, check local weather and trail conditions, and use your own judgement.</li>
+        <li><strong>Litter Collection Safety:</strong> Picking up litter is completely voluntary and done at your own risk. Never touch or pick up hazardous, sharp, medical, or dangerous waste (such as needles, broken glass, chemicals, or heavy roadside debris) to earn credits. Your safety always comes before points.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. Credits and Points</h2>
+      <ul>
+        <li>Credits and points are awarded for verified rubbish cleanups to encourage environmental stewardship along the Camino.</li>
+        <li>Credits are virtual badges only—they have no monetary value, cannot be exchanged for cash or goods, and may be adjusted or removed if a submission is found to be duplicate or invalid.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. Community Rules &amp; Acceptable Use</h2>
+      <p>When using santiaGo!, you agree not to:</p>
+      <ul>
+        <li>Upload fake, stolen, or duplicate rubbish photos to farm credits.</li>
+        <li>Submit false bin locations or misleading route hazards.</li>
+        <li>Post abusive, hateful, illegal, or spam content in Discover, Pilgrim Hearth, or public diary entries.</li>
+        <li>Attempt to hack, overload, scrape, or bypass security and rate-limiting protections in the App.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. User Content &amp; Moderation</h2>
+      <ul>
+        <li><strong>Your Content:</strong> You keep ownership of the photos, diary entries, and tips you write. By posting content publicly (such as Discover photos, bin updates, or published diary entries), you give santiaGo! permission to display that content inside the App and use de-identified environmental data for Camino waste reports.</li>
+        <li><strong>Moderation &amp; Account Suspension:</strong> Proposed bin map changes are reviewed before going public. We reserve the right to hide or delete any post that breaks these rules, and to suspend or terminate accounts involved in spam, abuse, or point manipulation.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. Service Availability ("As-Is" Student Project)</h2>
+      <p>santiaGo! is provided free of charge on a $0 budget using free-tier cloud infrastructure. While we work hard to keep the App reliable and offline-ready, we do not guarantee uninterrupted uptime or error-free operation. Features may change, pause, or be discontinued at any time.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by Australian, Spanish, and European consumer laws, the creator of santiaGo! is not liable for any injury, property loss, data loss, or navigation issues arising from your use of the App or participation in voluntary litter cleanups. Nothing in these Terms excludes mandatory consumer rights that cannot be excluded by law.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. Contact</h2>
+      <p>If you have questions about these Terms or want to report a safety issue or rule breach, contact <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>3. Safety Disclaimers (Important for Pilgrims)</h2>
-    <ul>
-      <li><strong>Route &amp; Map Information:</strong> Route notes, bin locations, and restaurant tips are community-sourced and may be incomplete or out of date. santiaGo! is a companion tool, not an official navigation or emergency service. Always follow official Camino waymarkers, check local weather and trail conditions, and use your own judgement.</li>
-      <li><strong>Litter Collection Safety:</strong> Picking up litter is completely voluntary and done at your own risk. Never touch or pick up hazardous, sharp, medical, or dangerous waste (such as needles, broken glass, chemicals, or heavy roadside debris) to earn credits. Your safety always comes before points.</li>
-    </ul>
+  <!-- ==================== 2. ESPAÑOL ==================== -->
+  <div id="content-es" style="display: none;">
+    <div class="box">
+      <h2>1. Aceptación de los Términos</h2>
+      <p>Bienvenido a santiaGo! ("la Aplicación"), una aplicación complementaria gratuita y comunitaria para el Camino de Santiago creada por un estudiante desarrollador independiente en Australia. Al crear una cuenta o utilizar la Aplicación, aceptas cumplir estos Términos de Servicio y nuestra <a href="./privacy.html">Política de Privacidad</a>. Si no estás de acuerdo, no utilices la Aplicación.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Elegibilidad (Requisito de Edad)</h2>
+      <p>Debes tener al menos 16 años (o 14 años en España) para crear una cuenta y utilizar santiaGo!. Al registrarte, confirmas que cumples con este requisito de edad.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. Avisos de Seguridad (Importante para Peregrinos)</h2>
+      <ul>
+        <li><strong>Información de Rutas y Mapas:</strong> Las notas de ruta, ubicaciones de papeleras y consejos de restaurantes provienen de la comunidad y pueden estar incompletos o desactualizados. santiaGo! es una herramienta de apoyo, no un servicio oficial de navegación ni de emergencias. Sigue siempre la señalización oficial del Camino, comprueba el clima y el estado del sendero, y usa tu propio criterio.</li>
+        <li><strong>Seguridad en la Recogida de Basura:</strong> Recoger basura es completamente voluntario y lo haces bajo tu propia responsabilidad. Nunca toques ni recojas residuos peligrosos, afilados, médicos o dañinos (como agujas, cristales rotos, productos químicos o escombros pesados junto a la carretera) para ganar créditos. Tu seguridad siempre va antes que los puntos.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. Créditos y Puntos</h2>
+      <ul>
+        <li>Los créditos y puntos se otorgan por limpiezas de basura verificadas para fomentar el cuidado ambiental a lo largo del Camino.</li>
+        <li>Los créditos son únicamente insignias virtuales: no tienen valor monetario, no pueden canjearse por dinero ni bienes, y pueden ajustarse o eliminarse si se detecta que un registro es duplicado o no válido.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. Normas de la Comunidad y Uso Aceptable</h2>
+      <p>Al utilizar santiaGo!, aceptas no:</p>
+      <ul>
+        <li>Subir fotos de basura falsas, robadas o duplicadas para acumular créditos.</li>
+        <li>Enviar ubicaciones falsas de papeleras o peligros engañosos en la ruta.</li>
+        <li>Publicar contenido abusivo, de odio, ilegal o spam en Descubrir, Hogar del Peregrino o entradas públicas del diario.</li>
+        <li>Intentar hackear, sobrecargar, extraer datos (scraping) o eludir las protecciones de seguridad y límites de frecuencia de la Aplicación.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. Contenido del Usuario y Moderación</h2>
+      <ul>
+        <li><strong>Tu Contenido:</strong> Conservas la propiedad de las fotos, entradas de diario y consejos que escribes. Al publicar contenido de forma pública (como fotos en Descubrir, actualizaciones de papeleras o entradas publicadas del diario), otorgas a santiaGo! permiso para mostrar dicho contenido dentro de la Aplicación y utilizar datos ambientales anonimizados para informes de residuos del Camino.</li>
+        <li><strong>Moderación y Suspensión de Cuentas:</strong> Los cambios propuestos en el mapa de papeleras se revisan antes de hacerse públicos. Nos reservamos el derecho de ocultar o eliminar cualquier publicación que infrinja estas normas, así como de suspender o cancelar cuentas implicadas en spam, abusos o manipulación de puntos.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. Disponibilidad del Servicio (Proyecto Estudiantil "Tal Cual")</h2>
+      <p>santiaGo! se ofrece de forma gratuita con un presupuesto de 0 $ utilizando infraestructura en la nube de nivel gratuito. Aunque nos esforzamos por mantener la Aplicación fiable y lista para funcionar sin conexión, no garantizamos un tiempo de actividad ininterrumpido ni un funcionamiento libre de errores. Las funciones pueden cambiar, pausarse o interrumpirse en cualquier momento.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. Limitación de Responsabilidad</h2>
+      <p>En la máxima medida permitida por las leyes de protección al consumidor de Australia, España y Europa, el creador de santiaGo! no se hace responsable de ninguna lesión, pérdida material, pérdida de datos o problema de navegación derivado del uso de la Aplicación o de la participación voluntaria en la recogida de basura. Nada en estos Términos excluye los derechos obligatorios del consumidor que no puedan excluirse por ley.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. Contacto</h2>
+      <p>Si tienes preguntas sobre estos Términos o deseas informar de un problema de seguridad o incumplimiento de las normas, escribe a <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>4. Credits and Points</h2>
-    <ul>
-      <li>Credits and points are awarded for verified rubbish cleanups to encourage environmental stewardship along the Camino.</li>
-      <li>Credits are virtual badges only—they have no monetary value, cannot be exchanged for cash or goods, and may be adjusted or removed if a submission is found to be duplicate or invalid.</li>
-    </ul>
+  <!-- ==================== 3. 中文 (CHINESE) ==================== -->
+  <div id="content-zh" style="display: none;">
+    <div class="box">
+      <h2>1. 条款的接受</h2>
+      <p>欢迎使用 santiaGo!（“本应用”），这是一款由澳大利亚独立学生开发者创建的免费、社区驱动的圣地亚哥朝圣之路（Camino de Santiago）伴侣应用。创建账户或使用本应用，即表示您同意遵守本服务条款及我们的<a href="./privacy.html">隐私政策</a>。如果您不同意，请勿使用本应用。</p>
+    </div>
+
+    <div class="box">
+      <h2>2. 使用资格（年龄要求）</h2>
+      <p>您必须年满 16 岁（在西班牙需年满 14 岁）才能创建账户并使用 santiaGo!。注册即表示您确认符合此年龄要求。</p>
+    </div>
+
+    <div class="box">
+      <h2>3. 安全免责声明（朝圣者必读）</h2>
+      <ul>
+        <li><strong>路线与地图信息：</strong> 路线说明、垃圾桶位置和餐厅建议均由社区提供，可能存在不完整或过时的情况。santiaGo! 是一款辅助工具，并非官方导航或紧急救援服务。请始终遵循朝圣之路官方路标，关注当地天气和路况，并自行做出判断。</li>
+        <li><strong>垃圾清理安全：</strong> 捡拾垃圾完全出于自愿，风险由您自行承担。切勿为了赚取积分而触碰或捡拾危险、锋利、医疗或有害废弃物（如针头、碎玻璃、化学品或路边重型杂物）。您的安全永远高于积分。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. 积分与点数</h2>
+      <ul>
+        <li>积分和点数用于奖励经核实的垃圾清理行为，以鼓励沿朝圣之路开展环保行动。</li>
+        <li>积分仅为虚拟徽章——不具有任何货币价值，不能兑换现金或商品；如发现提交内容重复或无效，积分可能会被调整或移除。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. 社区规则与可接受使用政策</h2>
+      <p>使用 santiaGo! 时，您同意不会：</p>
+      <ul>
+        <li>上传虚假、盗用或重复的垃圾照片以刷取积分。</li>
+        <li>提交虚假的垃圾桶位置或误导性的路线危险信息。</li>
+        <li>在“发现”、“朝圣者壁炉”或公开日记条目中发布辱骂、仇恨、违法或垃圾广告内容。</li>
+        <li>试图黑入、超载、抓取数据或绕过本应用的安全及速率限制保护措施。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. 用户内容与审核</h2>
+      <ul>
+        <li><strong>您的内容：</strong> 您保留对自己拍摄的照片、撰写的日记条目和建议的所有权。通过公开发布内容（如“发现”照片、垃圾桶更新或已发布的日记条目），您授予 santiaGo! 在应用内展示该内容以及将去标识化的环境数据用于朝圣之路垃圾报告的许可。</li>
+        <li><strong>审核与账户暂停：</strong> 提交的垃圾桶地图更改在公开前需经过审核。我们保留隐藏或删除任何违反本规则的帖子的权利，并有权暂停或终止涉及垃圾信息、滥用行为或积分作弊的账户。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. 服务可用性（“按原样”提供的学生项目）</h2>
+      <p>santiaGo! 以 0 美元预算利用免费层云基础设施免费提供。尽管我们努力保持应用稳定并支持离线使用，但我们不保证服务不间断运行或完全无错误。功能可能随时变更、暂停或终止。</p>
+    </div>
+
+    <div class="box">
+      <h2>8. 责任限制</h2>
+      <p>在澳大利亚、西班牙和欧洲消费者法律允许的最大范围内，santiaGo! 的创建者不对因使用本应用或参与自愿垃圾清理而引起的任何伤害、财产损失、数据丢失或导航问题承担责任。本条款中的任何内容均不排除法律规定不可排除的强制性消费者权利。</p>
+    </div>
+
+    <div class="box">
+      <h2>9. 联系方式</h2>
+      <p>如果您对本条款有任何疑问，或希望报告安全问题或违规行为，请联系 <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>。</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>5. Community Rules &amp; Acceptable Use</h2>
-    <p>When using santiaGo!, you agree not to:</p>
-    <ul>
-      <li>Upload fake, stolen, or duplicate rubbish photos to farm credits.</li>
-      <li>Submit false bin locations or misleading route hazards.</li>
-      <li>Post abusive, hateful, illegal, or spam content in Discover, Pilgrim Hearth, or public diary entries.</li>
-      <li>Attempt to hack, overload, scrape, or bypass security and rate-limiting protections in the App.</li>
-    </ul>
+  <!-- ==================== 4. 한국어 (KOREAN) ==================== -->
+  <div id="content-ko" style="display: none;">
+    <div class="box">
+      <h2>1. 약관의 동의</h2>
+      <p>호주의 독립 학생 개발자가 제작한 무료 커뮤니티 기반 산티아고 순례길(Camino de Santiago) 동반자 앱인 santiaGo!("앱")에 오신 것을 환영합니다. 계정을 생성하거나 앱을 사용함으로써 귀하는 본 이용약관 및 당사의 <a href="./privacy.html">개인정보 처리방침</a>을 준수하는 데 동의하게 됩니다. 동의하지 않으시면 앱을 사용하지 마십시오.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. 이용 자격(연령 제한)</h2>
+      <p>계정을 생성하고 santiaGo!를 이용하려면 만 16세 이상(스페인의 경우 만 14세 이상)이어야 합니다. 가입함으로써 귀하는 이 연령 요건을 충족함을 확인합니다.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. 안전 면책 조항(순례자 중요 안내)</h2>
+      <ul>
+        <li><strong>경로 및 지도 정보:</strong> 경로 메모, 쓰레기통 위치 및 식당 팁은 커뮤니티에서 제공한 정보이므로 불완전하거나 오래된 내용일 수 있습니다. santiaGo!는 보조 도구일 뿐 공식 내비게이션이나 긴급 구조 서비스가 아닙니다. 항상 공식 순례길 이정표를 따르고 현지 날씨와 길 상태를 확인하며 스스로 판단하여 행동하십시오.</li>
+        <li><strong>쓰레기 수거 안전:</strong> 쓰레기 줍기는 전적으로 자발적인 활동이며 본인의 책임하에 이루어집니다. 포인트를 얻기 위해 위험하거나 날카롭거나 의료용 또는 유해한 폐기물(주사바늘, 깨진 유리, 화학 물질, 도로변의 무거운 잔해 등)을 절대 만지거나 줍지 마십시오. 귀하의 안전이 항상 포인트보다 우선합니다.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. 크레딧 및 포인트</h2>
+      <ul>
+        <li>크레딧과 포인트는 순례길의 환경 보호 활동을 장려하기 위해 검증된 쓰레기 정화 활동에 대해 부여됩니다.</li>
+        <li>크레딧은 가상 배지일 뿐이며 금전적 가치가 없고 현금이나 상품으로 교환할 수 없으며, 제출 내용이 중복되거나 유효하지 않은 것으로 확인될 경우 조정되거나 삭제될 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. 커뮤니티 규칙 및 허용되는 이용</h2>
+      <p>santiaGo!를 이용할 때 귀하는 다음 행위를 하지 않을 것에 동의합니다:</p>
+      <ul>
+        <li>크레딧을 부정 획득하기 위해 허위, 도용 또는 중복된 쓰레기 사진을 업로드하는 행위.</li>
+        <li>허위 쓰레기통 위치나 오해를 불러일으키는 경로 위험 정보를 제출하는 행위.</li>
+        <li>둘러보기(Discover), 순례자의 쉼터(Pilgrim Hearth) 또는 공개 일기 항목에 욕설, 혐오, 불법 또는 스팸 콘텐츠를 게시하는 행위.</li>
+        <li>앱을 해킹하거나 과부하를 주거나 데이터를 스크래핑하거나 보안 및 요청 속도 제한 보호 장치를 우회하려는 시도.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. 사용자 콘텐츠 및 운영 관리</h2>
+      <ul>
+        <li><strong>귀하의 콘텐츠:</strong> 귀하가 작성한 사진, 일기 항목 및 팁에 대한 소유권은 귀하에게 있습니다. 콘텐츠를 공개적으로 게시함으로써(둘러보기 사진, 쓰레기통 업데이트 또는 게시된 일기 항목 등) 귀하는 santiaGo!가 앱 내에 해당 콘텐츠를 표시하고 순례길 쓰레기 보고서를 위해 비식별화된 환경 데이터를 사용할 수 있도록 허가합니다.</li>
+        <li><strong>운영 관리 및 계정 정지:</strong> 제안된 쓰레기통 지도 변경 사항은 공개되기 전에 검토를 거칩니다. 당사는 본 규칙을 위반하는 모든 게시물을 숨기거나 삭제할 권리를 보유하며, 스팸, 악용 또는 포인트 조작에 연루된 계정을 일시 정지하거나 해지할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. 서비스 가용성("있는 그대로" 제공되는 학생 프로젝트)</h2>
+      <p>santiaGo!는 무료 등급 클라우드 인프라를 사용하여 0달러 예산으로 무료 제공됩니다. 앱을 안정적이고 오프라인에서도 사용할 수 있도록 최선을 다하고 있으나, 중단 없는 가동 시간이나 오류 없는 작동을 보장하지는 않습니다. 기능은 언제든지 변경, 일시 중지 또는 중단될 수 있습니다.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. 책임의 제한</h2>
+      <p>호주, 스페인 및 유럽 소비자법이 허용하는 최대 범위 내에서 santiaGo!의 제작자는 앱 사용이나 자발적 쓰레기 정화 활동 참여로 인해 발생하는 어떠한 부상, 재산 손실, 데이터 손실 또는 내비게이션 문제에 대해서도 책임을 지지 않습니다. 본 약관의 어떠한 내용도 법률에 의해 배제될 수 없는 강행적 소비자 권리를 배제하지 않습니다.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. 문의처</h2>
+      <p>본 약관에 대해 질문이 있거나 안전 문제 또는 규칙 위반을 신고하려면 <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>으로 연락해 주십시오.</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>6. User Content &amp; Moderation</h2>
-    <ul>
-      <li><strong>Your Content:</strong> You keep ownership of the photos, diary entries, and tips you write. By posting content publicly (such as Discover photos, bin updates, or published diary entries), you give santiaGo! permission to display that content inside the App and use de-identified environmental data for Camino waste reports.</li>
-      <li><strong>Moderation &amp; Account Suspension:</strong> Proposed bin map changes are reviewed before going public. We reserve the right to hide or delete any post that breaks these rules, and to suspend or terminate accounts involved in spam, abuse, or point manipulation.</li>
-    </ul>
+  <!-- ==================== 5. PORTUGUÊS ==================== -->
+  <div id="content-pt" style="display: none;">
+    <div class="box">
+      <h2>1. Aceitação dos Termos</h2>
+      <p>Bem-vindo ao santiaGo! ("a Aplicação"), um companheiro gratuito e comunitário para o Caminho de Santiago criado por um estudante programador independente na Austrália. Ao criar uma conta ou utilizar a Aplicação, concorda em cumprir estes Termos de Serviço e a nossa <a href="./privacy.html">Política de Privacidade</a>. Se não concordar, por favor não utilize a Aplicação.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Elegibilidade (Requisito de Idade)</h2>
+      <p>Deve ter pelo menos 16 anos de idade (ou 14 anos em Espanha) para criar uma conta e utilizar o santiaGo!. Ao registar-se, confirma que cumpre este requisito de idade.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. Avisos de Segurança (Importante para Peregrinos)</h2>
+      <ul>
+        <li><strong>Informação de Rotas e Mapas:</strong> As notas de rota, localizações de caixotes do lixo e dicas de restaurantes são fornecidas pela comunidade e podem estar incompletas ou desatualizadas. O santiaGo! é uma ferramenta de apoio, não um serviço oficial de navegação ou emergência. Siga sempre a sinalização oficial do Caminho, verifique as condições meteorológicas e do trilho e use o seu próprio critério.</li>
+        <li><strong>Segurança na Recolha de Lixo:</strong> Apanhar lixo é totalmente voluntário e feito por sua conta e risco. Nunca toque nem apanhe resíduos perigosos, cortantes, médicos ou nocivos (como agulhas, vidros partidos, produtos químicos ou detritos pesados junto à estrada) para ganhar créditos. A sua segurança está sempre acima dos pontos.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. Créditos e Pontos</h2>
+      <ul>
+        <li>Os créditos e pontos são atribuídos por limpezas de lixo verificadas para incentivar a proteção ambiental ao longo do Caminho.</li>
+        <li>Os créditos são apenas emblemas virtuais — não têm valor monetário, não podem ser trocados por dinheiro ou bens e podem ser ajustados ou removidos caso se verifique que uma submissão é duplicada ou inválida.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. Regras da Comunidade e Utilização Aceitável</h2>
+      <p>Ao utilizar o santiaGo!, concorda em não:</p>
+      <ul>
+        <li>Carregar fotografias de lixo falsas, roubadas ou duplicadas para acumular créditos.</li>
+        <li>Submeter localizações falsas de caixotes do lixo ou perigos enganosos na rota.</li>
+        <li>Publicar conteúdo abusivo, de ódio, ilegal ou spam no Descobrir, na Lareira do Peregrino ou em entradas públicas do diário.</li>
+        <li>Tentar piratear, sobrecarregar, extrair dados (scraping) ou contornar as proteções de segurança e limites de pedidos da Aplicação.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. Conteúdo do Utilizador e Moderação</h2>
+      <ul>
+        <li><strong>O Seu Conteúdo:</strong> Mantém a propriedade das fotografias, entradas de diário e dicas que escreve. Ao publicar conteúdo publicamente (como fotografias no Descobrir, atualizações de caixotes do lixo ou entradas publicadas do diário), dá ao santiaGo! permissão para apresentar esse conteúdo na Aplicação e utilizar dados ambientais anonimizados para relatórios de resíduos do Caminho.</li>
+        <li><strong>Moderação e Suspensão de Conta:</strong> As alterações propostas ao mapa de caixotes do lixo são revistas antes de se tornarem públicas. Reservamo-nos o direito de ocultar ou eliminar qualquer publicação que viole estas regras e de suspender ou encerrar contas envolvidas em spam, abuso ou manipulação de pontos.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. Disponibilidade do Serviço (Projeto Estudantil "Tal Como Está")</h2>
+      <p>O santiaGo! é disponibilizado gratuitamente com um orçamento de 0 $ utilizando infraestrutura na nuvem gratuita. Embora trabalhemos arduamente para manter a Aplicação fiável e pronta para utilização offline, não garantimos funcionamento ininterrupto ou isento de erros. As funcionalidades podem ser alteradas, suspensas ou descontinuadas a qualquer momento.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. Limitação de Responsabilidade</h2>
+      <p>Na extensão máxima permitida pelas leis de defesa do consumidor australianas, espanholas e europeias, o criador do santiaGo! não é responsável por quaisquer ferimentos, perdas materiais, perdas de dados ou problemas de navegação decorrentes da utilização da Aplicação ou da participação voluntária em limpezas de lixo. Nada nestes Termos exclui direitos obrigatórios do consumidor que não possam ser excluídos por lei.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. Contacto</h2>
+      <p>Se tiver dúvidas sobre estes Termos ou pretender comunicar um problema de segurança ou violação das regras, contacte <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>7. Service Availability ("As-Is" Student Project)</h2>
-    <p>santiaGo! is provided free of charge on a $0 budget using free-tier cloud infrastructure. While we work hard to keep the App reliable and offline-ready, we do not guarantee uninterrupted uptime or error-free operation. Features may change, pause, or be discontinued at any time.</p>
+  <!-- ==================== 6. DEUTSCH (GERMAN) ==================== -->
+  <div id="content-de" style="display: none;">
+    <div class="box">
+      <h2>1. Annahme der Bedingungen</h2>
+      <p>Willkommen bei santiaGo! („die App“), einem kostenlosen, von der Community getragenen Begleiter für den Jakobsweg (Camino de Santiago), der von einem unabhängigen studentischen Entwickler in Australien erstellt wurde. Durch das Erstellen eines Kontos oder die Nutzung der App erklären Sie sich mit diesen Nutzungsbedingungen und unserer <a href="./privacy.html">Datenschutzerklärung</a> einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie die App bitte nicht.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Teilnahmeberechtigung (Mindestalter)</h2>
+      <p>Sie müssen mindestens 16 Jahre alt sein (bzw. 14 Jahre in Spanien), um ein Konto zu erstellen und santiaGo! zu nutzen. Mit der Registrierung bestätigen Sie, dass Sie diese Altersanforderung erfüllen.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. Sicherheitshinweise (Wichtig für Pilger)</h2>
+      <ul>
+        <li><strong>Routen- und Karteninformationen:</strong> Routennotizen, Mülleimer-Standorte und Restauranttipps stammen aus der Community und können unvollständig oder veraltet sein. santiaGo! ist ein Begleitwerkzeug und kein offizieller Navigations- oder Notfalldienst. Folgen Sie stets den offiziellen Jakobsweg-Markierungen, prüfen Sie die lokalen Wetter- und Wegbedingungen und verlassen Sie sich auf Ihr eigenes Urteilsvermögen.</li>
+        <li><strong>Sicherheit beim Müllsammeln:</strong> Das Aufsammeln von Müll erfolgt völlig freiwillig und auf eigenes Risiko. Berühren oder sammeln Sie niemals gefährliche, scharfe, medizinische oder gesundheitsschädliche Abfälle (wie Nadeln, Glasscherben, Chemikalien oder schwere Trümmer am Straßenrand), um Punkte zu sammeln. Ihre Sicherheit geht immer vor Punkten.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. Punkte und Credits</h2>
+      <ul>
+        <li>Credits und Punkte werden für verifizierte Müllsammelaktionen vergeben, um den Umweltschutz entlang des Jakobswegs zu fördern.</li>
+        <li>Credits sind reine virtuelle Abzeichen – sie haben keinen Geldwert, können nicht gegen Bargeld oder Waren eingetauscht werden und können angepasst oder entfernt werden, wenn sich eine Einreichung als doppelt oder ungültig erweist.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. Community-Regeln &amp; Zulässige Nutzung</h2>
+      <p>Bei der Nutzung von santiaGo! verpflichten Sie sich, Folgendes zu unterlassen:</p>
+      <ul>
+        <li>Gefälschte, gestohlene oder doppelte Müllfotos hochzuladen, um Punkte zu sammeln.</li>
+        <li>Falsche Mülleimer-Standorte oder irreführende Routengefahren zu melden.</li>
+        <li>Beleidigende, hasserfüllte, illegale Inhalte oder Spam in Entdecken, im Pilger-Treff oder in öffentlichen Tagebucheinträgen zu veröffentlichen.</li>
+        <li>Zu versuchen, die App zu hacken, zu überlasten, auszulesen (Scraping) oder Sicherheits- und Ratenbegrenzungsschutzmaßnahmen zu umgehen.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. Nutzerinhalte &amp; Moderation</h2>
+      <ul>
+        <li><strong>Ihre Inhalte:</strong> Sie behalten das Eigentum an den Fotos, Tagebucheinträgen und Tipps, die Sie verfassen. Durch die öffentliche Bereitstellung von Inhalten (wie Entdecken-Fotos, Mülleimer-Updates oder veröffentlichten Tagebucheinträgen) erteilen Sie santiaGo! die Erlaubnis, diese Inhalte in der App anzuzeigen und anonymisierte Umweltdaten für Jakobsweg-Abfallberichte zu verwenden.</li>
+        <li><strong>Moderation &amp; Kontosperrung:</strong> Vorgeschlagene Änderungen an der Mülleimer-Karte werden vor der Veröffentlichung geprüft. Wir behalten uns das Recht vor, Beiträge, die gegen diese Regeln verstoßen, auszublenden oder zu löschen sowie Konten, die an Spam, Missbrauch oder Punktemanipulation beteiligt sind, zu sperren oder zu kündigen.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. Dienstverfügbarkeit (Studentenprojekt „wie besehen“)</h2>
+      <p>santiaGo! wird kostenlos mit einem Budget von 0 $ über kostenlose Cloud-Infrastruktur bereitgestellt. Obwohl wir hart daran arbeiten, die App zuverlässig und offlinefähig zu halten, garantieren wir keine ununterbrochene Verfügbarkeit oder einen fehlerfreien Betrieb. Funktionen können jederzeit geändert, pausiert oder eingestellt werden.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. Haftungsbeschränkung</h2>
+      <p>Soweit nach australischem, spanischem und europäischem Verbraucherrecht maximal zulässig, haftet der Entwickler von santiaGo! nicht für Verletzungen, Sachschäden, Datenverluste oder Navigationsprobleme, die sich aus Ihrer Nutzung der App oder der freiwilligen Teilnahme an Müllsammelaktionen ergeben. Nichts in diesen Bedingungen schließt zwingende Verbraucherrechte aus, die gesetzlich nicht ausgeschlossen werden können.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. Kontakt</h2>
+      <p>Wenn Sie Fragen zu diesen Bedingungen haben oder ein Sicherheitsproblem bzw. einen Regelverstoß melden möchten, kontaktieren Sie <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>8. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by Australian, Spanish, and European consumer laws, the creator of santiaGo! is not liable for any injury, property loss, data loss, or navigation issues arising from your use of the App or participation in voluntary litter cleanups. Nothing in these Terms excludes mandatory consumer rights that cannot be excluded by law.</p>
+  <!-- ==================== 7. ITALIANO ==================== -->
+  <div id="content-it" style="display: none;">
+    <div class="box">
+      <h2>1. Accettazione dei Termini</h2>
+      <p>Benvenuto su santiaGo! ("l'App"), un'app gratuita e comunitaria di supporto per il Cammino di Santiago creata da uno studente sviluppatore indipendente in Australia. Creando un account o utilizzando l'App, accetti di rispettare i presenti Termini di Servizio e la nostra <a href="./privacy.html">Informativa sulla Privacy</a>. Se non sei d'accordo, ti preghiamo di non utilizzare l'App.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Idoneità (Requisito di Età)</h2>
+      <p>Devi avere almeno 16 anni (o 14 anni in Spagna) per creare un account e utilizzare santiaGo!. Registrandoti, confermi di soddisfare questo requisito di età.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. Avvisi di Sicurezza (Importante per i Pellegrini)</h2>
+      <ul>
+        <li><strong>Informazioni su Percorsi e Mappe:</strong> Le note sui percorsi, le posizioni dei cestini e i consigli sui ristoranti provengono dalla community e potrebbero essere incompleti o non aggiornati. santiaGo! è uno strumento di supporto, non un servizio ufficiale di navigazione o di emergenza. Segui sempre la segnaletica ufficiale del Cammino, controlla le condizioni meteo e del sentiero locali e usa il tuo buon senso.</li>
+        <li><strong>Sicurezza nella Raccolta dei Rifiuti:</strong> Raccogliere rifiuti è completamente volontario e avviene a tuo rischio e pericolo. Non toccare né raccogliere mai rifiuti pericolosi, taglienti, medici o nocivi (come aghi, vetri rotti, sostanze chimiche o detriti pesanti lungo la strada) per guadagnare crediti. La tua sicurezza viene sempre prima dei punti.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. Crediti e Punti</h2>
+      <ul>
+        <li>I crediti e i punti vengono assegnati per le pulizie dei rifiuti verificate al fine di incoraggiare la tutela ambientale lungo il Cammino.</li>
+        <li>I crediti sono esclusivamente badge virtuali: non hanno alcun valore monetario, non possono essere scambiati con denaro o beni e possono essere modificati o rimossi qualora una segnalazione risulti duplicata o non valida.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. Regole della Community e Uso Accettabile</h2>
+      <p>Utilizzando santiaGo!, accetti di non:</p>
+      <ul>
+        <li>Caricare foto di rifiuti false, rubate o duplicate per accumulare crediti.</li>
+        <li>Inviare posizioni false dei cestini o segnalazioni fuorvianti di pericoli sul percorso.</li>
+        <li>Pubblicare contenuti offensivi, incitanti all'odio, illegali o spam in Esplora, nel Focolare del Pellegrino o nelle voci pubbliche del diario.</li>
+        <li>Tentare di violare, sovraccaricare, estrarre dati (scraping) o aggirare le protezioni di sicurezza e di limitazione della frequenza dell'App.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. Contenuti dell'Utente e Moderazione</h2>
+      <ul>
+        <li><strong>I Tuoi Contenuti:</strong> Mantieni la proprietà delle foto, delle voci del diario e dei consigli che scrivi. Pubblicando contenuti pubblicamente (come foto di Esplora, aggiornamenti sui cestini o voci pubblicate del diario), concedi a santiaGo! il permesso di visualizzare tali contenuti all'interno dell'App e di utilizzare dati ambientali anonimizzati per i report sui rifiuti del Cammino.</li>
+        <li><strong>Moderazione e Sospensione dell'Account:</strong> Le modifiche proposte alla mappa dei cestini vengono esaminate prima di diventare pubbliche. Ci riserviamo il diritto di nascondere o eliminare qualsiasi post che violi queste regole e di sospendere o chiudere gli account coinvolti in spam, abusi o manipolazione dei punti.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. Disponibilità del Servizio (Progetto Studentesco "Così Com'è")</h2>
+      <p>santiaGo! è fornito gratuitamente con un budget di 0 $ utilizzando un'infrastruttura cloud gratuita. Sebbene ci impegniamo a mantenere l'App affidabile e pronta per l'uso offline, non garantiamo un'operatività ininterrotta o priva di errori. Le funzionalità possono cambiare, essere sospese o interrotte in qualsiasi momento.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. Limitazione di Responsabilità</h2>
+      <p>Nella misura massima consentita dalle leggi australiane, spagnole ed europee sui consumatori, il creatore di santiaGo! non è responsabile per eventuali lesioni, perdite materiali, perdite di dati o problemi di navigazione derivanti dall'uso dell'App o dalla partecipazione volontaria alla raccolta dei rifiuti. Nulla nei presenti Termini esclude i diritti obbligatori dei consumatori che non possono essere esclusi per legge.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. Contatti</h2>
+      <p>Se hai domande sui presenti Termini o desideri segnalare un problema di sicurezza o una violazione delle regole, contatta <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>9. Contact</h2>
-    <p>If you have questions about these Terms or want to report a safety issue or rule breach, contact <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+  <!-- ==================== 8. FRANÇAIS ==================== -->
+  <div id="content-fr" style="display: none;">
+    <div class="box">
+      <h2>1. Acceptation des Conditions</h2>
+      <p>Bienvenue sur santiaGo! (« l'Application »), un compagnon gratuit et communautaire pour le Chemin de Saint-Jacques-de-Compostelle (Camino de Santiago) créé par un étudiant développeur indépendant en Australie. En créant un compte ou en utilisant l'Application, vous acceptez de respecter les présentes Conditions d'Utilisation et notre <a href="./privacy.html">Politique de Confidentialité</a>. Si vous n'êtes pas d'accord, veuillez ne pas utiliser l'Application.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Éligibilité (Condition d'Âge)</h2>
+      <p>Vous devez avoir au moins 16 ans (ou 14 ans en Espagne) pour créer un compte et utiliser santiaGo!. En vous inscrivant, vous confirmez remplir cette condition d'âge.</p>
+    </div>
+
+    <div class="box">
+      <h2>3. Avis de Sécurité (Important pour les Pèlerins)</h2>
+      <ul>
+        <li><strong>Informations sur les Itinéraires et les Cartes :</strong> Les notes d'itinéraire, emplacements de poubelles et conseils de restaurants proviennent de la communauté et peuvent être incomplets ou obsolètes. santiaGo! est un outil d'accompagnement et non un service officiel de navigation ou d'urgence. Suivez toujours le balisage officiel du Camino, vérifiez la météo et l'état des sentiers locaux, et faites preuve de discernement.</li>
+        <li><strong>Sécurité lors du Ramassage des Déchets :</strong> Le ramassage des déchets est entièrement volontaire et s'effectue à vos propres risques. Ne touchez ni ne ramassez jamais de déchets dangereux, coupants, médicaux ou nocifs (tels que des aiguilles, du verre brisé, des produits chimiques ou des débris lourds en bord de route) pour gagner des crédits. Votre sécurité passe toujours avant les points.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>4. Crédits et Points</h2>
+      <ul>
+        <li>Les crédits et points sont attribués pour des ramassages de déchets vérifiés afin d'encourager la protection de l'environnement le long du Camino.</li>
+        <li>Les crédits sont uniquement des badges virtuels : ils n'ont aucune valeur monétaire, ne peuvent pas être échangés contre de l'argent ou des biens, et peuvent être ajustés ou supprimés si une soumission s'avère en double ou invalide.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5. Règles de la Communauté et Utilisation Acceptable</h2>
+      <p>En utilisant santiaGo!, vous acceptez de ne pas :</p>
+      <ul>
+        <li>Téléverser de photos de déchets fausses, volées ou en double pour accumuler des crédits.</li>
+        <li>Soumettre de faux emplacements de poubelles ou des dangers trompeurs sur l'itinéraire.</li>
+        <li>Publier de contenu abusif, haineux, illégal ou de spam dans Découvrir, le Foyer des Pèlerins ou les entrées publiques du journal.</li>
+        <li>Tenter de pirater, surcharger, extraire des données (scraping) ou contourner les protections de sécurité et de limitation de débit de l'Application.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. Contenu Utilisateur et Modération</h2>
+      <ul>
+        <li><strong>Votre Contenu :</strong> Vous conservez la propriété des photos, entrées de journal et conseils que vous rédigez. En publiant du contenu publiquement (comme des photos Découvrir, des mises à jour de poubelles ou des entrées de journal publiées), vous autorisez santiaGo! à afficher ce contenu dans l'Application et à utiliser des données environnementales anonymisées pour les rapports sur les déchets du Camino.</li>
+        <li><strong>Modération et Suspension de Compte :</strong> Les modifications proposées sur la carte des poubelles sont examinées avant d'être rendues publiques. Nous nous réservons le droit de masquer ou de supprimer toute publication enfreignant ces règles, ainsi que de suspendre ou résilier les comptes impliqués dans le spam, les abus ou la manipulation de points.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>7. Disponibilité du Service (Projet Étudiant « Tel Quel »)</h2>
+      <p>santiaGo! est fourni gratuitement avec un budget de 0 $ grâce à une infrastructure cloud gratuite. Bien que nous fassions tout notre possible pour que l'Application soit fiable et utilisable hors ligne, nous ne garantissons pas un fonctionnement ininterrompu ou sans erreur. Les fonctionnalités peuvent être modifiées, suspendues ou interrompues à tout moment.</p>
+    </div>
+
+    <div class="box">
+      <h2>8. Limitation de Responsabilité</h2>
+      <p>Dans toute la mesure permise par les lois australiennes, espagnoles et européennes sur la protection des consommateurs, le créateur de santiaGo! n'est pas responsable des blessures, pertes matérielles, pertes de données ou problèmes de navigation résultant de votre utilisation de l'Application ou de votre participation volontaire au ramassage des déchets. Rien dans les présentes Conditions n'exclut les droits impératifs des consommateurs qui ne peuvent être exclus par la loi.</p>
+    </div>
+
+    <div class="box">
+      <h2>9. Contact</h2>
+      <p>Si vous avez des questions concernant ces Conditions ou souhaitez signaler un problème de sécurité ou une infraction aux règles, contactez <a href="mailto:santiago.app.founder@gmail.com">santiago.app.founder@gmail.com</a>.</p>
+    </div>
   </div>
+
+  <script>
+    const allLanguages = ['en', 'es', 'zh', 'ko', 'pt', 'de', 'it', 'fr'];
+    const titles = {
+      en: 'Terms of Service — santiaGo!',
+      es: 'Términos de Servicio — santiaGo!',
+      zh: '服务条款 — santiaGo!',
+      ko: '이용약관 — santiaGo!',
+      pt: 'Termos de Serviço — santiaGo!',
+      de: 'Nutzungsbedingungen — santiaGo!',
+      it: 'Termini di Servizio — santiaGo!',
+      fr: 'Conditions d\'Utilisation — santiaGo!'
+    };
+
+    function switchLanguage(lang) {
+      allLanguages.forEach(l => {
+        const section = document.getElementById('content-' + l);
+        if (section) {
+          section.style.display = (l === lang) ? 'block' : 'none';
+        }
+      });
+      document.getElementById('pageTitle').textContent = titles[lang] || titles.en;
+      document.title = titles[lang] || titles.en;
+    }
+  </script>
 </body>
 </html>
