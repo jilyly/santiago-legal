@@ -1,8 +1,9 @@
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../auth';
+import { useBadges } from '../badges/BadgeProvider';
 import BackButton from '../components/BackButton';
 import FormField from '../components/FormField';
 import { useLanguage } from '../i18n';
@@ -26,6 +27,7 @@ function pretty(code: string) {
 export default function FriendsScreen() {
   const { t } = useLanguage();
   const { session } = useAuth();
+  const { markRequestsSeen } = useBadges();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
@@ -47,6 +49,11 @@ export default function FriendsScreen() {
       if (session) load();
     }, [session, load])
   );
+
+  useEffect(() => {
+    const ids = rows.filter((r) => r.direction === 'incoming').map((r) => r.friendship_id);
+    if (ids.length > 0) markRequestsSeen(ids);
+  }, [rows, markRequestsSeen]);
 
   if (!session) return <Redirect href="/" />;
 

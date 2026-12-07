@@ -395,6 +395,9 @@ const es: typeof en = {
   wholeRoute: 'En cualquier punto de esta ruta',
   clearChoice: 'Borrar',
   closeBtn: 'Cerrar',
+    somewhereElse: 'Otro lugar',
+  otherTownPlaceholder: 'Escribe la localidad o el lugar',
+  useThisPlace: 'Usar este lugar',
 };
 
 export default es;

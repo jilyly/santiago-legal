@@ -63,6 +63,13 @@ export default function ProfileScreen() {
             {friendDot ? <Dot size={12} /> : null}
           </Pressable>
 
+          <Pressable
+          style={[styles.outline, styles.rowBtn]}
+          onPress={() => router.push('/impact')}>
+          <Text style={styles.outlineText}>🌱 {t('myCollections')}</Text>
+          {counts.collection_updates > 0 ? <Dot size={12} /> : null}
+          </Pressable>
+
           <Pressable style={styles.outline} onPress={() => router.push('/settings')}>
             <Text style={styles.outlineText}>{t('settingsTitle')}</Text>
           </Pressable>

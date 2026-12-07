@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CAMINO_ROUTES } from '../data/camino';
 import { useLanguage } from '../i18n';
@@ -12,11 +20,15 @@ export default function CaminoPicker({ value, onChange }: Props) {
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const [routeName, setRouteName] = useState<string | null>(null);
+  const [custom, setCustom] = useState(false);
+  const [town, setTown] = useState('');
   const route = CAMINO_ROUTES.find((r) => r.name === routeName);
 
   function close() {
     setOpen(false);
     setRouteName(null);
+    setCustom(false);
+    setTown('');
   }
   function pick(v: string) {
     onChange(v);
@@ -38,7 +50,7 @@ export default function CaminoPicker({ value, onChange }: Props) {
             styles.modal,
             { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 },
           ]}>
-          <ScrollView contentContainerStyle={{ padding: 20 }}>
+          <ScrollView contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
             <Text style={styles.title}>{route ? route.name : t('chooseRouteTitle')}</Text>
 
             {!route ? (
@@ -65,7 +77,36 @@ export default function CaminoPicker({ value, onChange }: Props) {
                     <Text style={styles.rowText}>{c}</Text>
                   </Pressable>
                 ))}
-                <Pressable style={styles.link} onPress={() => setRouteName(null)}>
+
+                <Pressable style={styles.row} onPress={() => setCustom(true)}>
+                  <Text style={styles.rowText}>{t('somewhereElse')}</Text>
+                </Pressable>
+                {custom ? (
+                  <>
+                    <TextInput
+                      value={town}
+                      onChangeText={setTown}
+                      placeholder={t('otherTownPlaceholder')}
+                      placeholderTextColor={colors.muted}
+                      maxLength={30}
+                      style={styles.input}
+                    />
+                    <Pressable
+                      style={[styles.primary, town.trim().length < 2 && { opacity: 0.5 }]}
+                      disabled={town.trim().length < 2}
+                      onPress={() => pick(`${route.name} · ${town.trim()}`)}>
+                      <Text style={styles.primaryText}>{t('useThisPlace')}</Text>
+                    </Pressable>
+                  </>
+                ) : null}
+
+                <Pressable
+                  style={styles.link}
+                  onPress={() => {
+                    setRouteName(null);
+                    setCustom(false);
+                    setTown('');
+                  }}>
                   <Text style={styles.linkText}>← {t('back')}</Text>
                 </Pressable>
               </>
@@ -109,6 +150,24 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   rowText: { fontSize: 17, color: colors.text, fontWeight: '600' },
+  input: {
+    borderWidth: 1.5,
+    borderColor: colors.sage,
+    borderRadius: 12,
+    padding: 14,
+    fontSize: 16,
+    backgroundColor: '#fff',
+    color: colors.text,
+    marginBottom: 10,
+  },
+  primary: {
+    backgroundColor: colors.forest,
+    padding: 14,
+    borderRadius: 14,
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  primaryText: { color: '#fff', fontSize: 16, fontWeight: '700' },
   link: { alignItems: 'center', padding: 14 },
   linkText: { color: colors.terracotta, fontWeight: '700', fontSize: 16 },
 });

@@ -392,6 +392,9 @@ const en = {
   wholeRoute: 'Anywhere on this route',
   clearChoice: 'Clear',
   closeBtn: 'Close',
+    somewhereElse: 'Somewhere else',
+  otherTownPlaceholder: 'Type the town or place',
+  useThisPlace: 'Use this place',
 };
 
 export default en;

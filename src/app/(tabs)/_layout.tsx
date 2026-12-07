@@ -12,9 +12,9 @@ import { colors } from '../../theme';
 
 function icon(emoji: string, dot: boolean) {
   return ({ focused }: { focused: boolean }) => (
-    <View>
+    <View style={styles.iconWrap}>
       <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.55 }}>{emoji}</Text>
-      {dot ? <Dot style={styles.tabDot} /> : null}
+      {dot ? <Dot size={11} style={styles.tabDot} /> : null}
     </View>
   );
 }
@@ -53,8 +53,9 @@ export default function TabsLayout() {
     };
   }, [session, router]);
 
-  const profileDot = counts.friend_requests + counts.unread_messages > 0;
   const impactDot = counts.collection_updates > 0;
+  const profileDot =
+    counts.friend_requests + counts.unread_messages + counts.collection_updates > 0;
 
   return (
     <Tabs
@@ -82,5 +83,6 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  tabDot: { position: 'absolute', top: -2, right: -8 },
+  iconWrap: { width: 36, height: 30, alignItems: 'center', justifyContent: 'center' },
+  tabDot: { position: 'absolute', top: 0, right: 2 },
 });

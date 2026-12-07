@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../../auth';
 import { useBadges } from '../../badges/BadgeProvider';
@@ -42,10 +42,11 @@ export default function ImpactScreen() {
   const { t } = useLanguage();
   const { session } = useAuth();
   const { queued, syncing, syncNow, refresh, version } = useSync();
-  const { refresh: refreshBadges } = useBadges();
+  const { refresh: refreshBadges, markCollectionsSeen } = useBadges();
   const router = useRouter();
   const [stats, setStats] = useState<Stats | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
+  const focused = useRef(false);
 
   const load = useCallback(async () => {
     if (!session) return;
@@ -65,20 +66,29 @@ export default function ImpactScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      focused.current = true;
       refresh();
       load();
+      return () => {
+        focused.current = false;
+      };
     }, [refresh, load])
   );
 
-  // When you leave this screen, the changes you just saw stop showing as new.
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        if (!session) return;
-        supabase.rpc('mark_collections_seen').then(() => refreshBadges());
-      };
-    }, [session, refreshBadges])
-  );
+  // Once you have had the new results on screen for a moment, they count as seen.
+  useEffect(() => {
+    if (!session) return;
+    const hasFresh = rows.some((r) => DECIDED.includes(r.status) && r.seen_status !== r.status);
+    if (!hasFresh) return;
+    const timer = setTimeout(() => {
+      if (!focused.current) return;
+      markCollectionsSeen();
+      setRows((rs) =>
+        rs.map((r) => (DECIDED.includes(r.status) ? { ...r, seen_status: r.status } : r))
+      );
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [session, rows, markCollectionsSeen]);
 
   function confirmDiscard(id: string) {
     Alert.alert(t('discard'), undefined, [

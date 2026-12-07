@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CAMINO_ROUTES } from '../data/camino';
 import { useCamino } from '../data/useCamino';
@@ -13,6 +13,8 @@ export default function ChooseRouteScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [routeName, setRouteName] = useState<string | null>(null);
+  const [custom, setCustom] = useState(false);
+  const [town, setTown] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const route = CAMINO_ROUTES.find((r) => r.name === routeName);
@@ -32,6 +34,7 @@ export default function ChooseRouteScreen() {
   return (
     <ScrollView
       style={styles.screen}
+      keyboardShouldPersistTaps="handled"
       contentContainerStyle={{
         padding: 24,
         paddingTop: insets.top + 32,
@@ -74,13 +77,42 @@ export default function ChooseRouteScreen() {
               <Text style={styles.rowText}>{c}</Text>
             </Pressable>
           ))}
+
+          <Pressable style={styles.row} disabled={busy} onPress={() => setCustom(true)}>
+            <Text style={styles.rowText}>{t('somewhereElse')}</Text>
+          </Pressable>
+          {custom ? (
+            <>
+              <TextInput
+                value={town}
+                onChangeText={setTown}
+                placeholder={t('otherTownPlaceholder')}
+                placeholderTextColor={colors.muted}
+                maxLength={40}
+                style={styles.input}
+              />
+              <Pressable
+                style={[styles.primary, (busy || town.trim().length < 2) && { opacity: 0.5 }]}
+                disabled={busy || town.trim().length < 2}
+                onPress={() => finish(route.name, town.trim())}>
+                <Text style={styles.primaryText}>{t('useThisPlace')}</Text>
+              </Pressable>
+            </>
+          ) : null}
+
           <Pressable
             style={[styles.row, busy && { opacity: 0.5 }]}
             disabled={busy}
             onPress={() => finish(route.name, null)}>
             <Text style={styles.rowText}>{t('startNotSure')}</Text>
           </Pressable>
-          <Pressable style={styles.link} onPress={() => setRouteName(null)}>
+          <Pressable
+            style={styles.link}
+            onPress={() => {
+              setRouteName(null);
+              setCustom(false);
+              setTown('');
+            }}>
             <Text style={styles.linkText}>← {t('back')}</Text>
           </Pressable>
         </>
@@ -106,6 +138,24 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   rowText: { fontSize: 18, color: colors.text, fontWeight: '700' },
+  input: {
+    borderWidth: 1.5,
+    borderColor: colors.sage,
+    borderRadius: 12,
+    padding: 14,
+    fontSize: 16,
+    backgroundColor: '#fff',
+    color: colors.text,
+    marginBottom: 10,
+  },
+  primary: {
+    backgroundColor: colors.forest,
+    padding: 16,
+    borderRadius: 14,
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  primaryText: { color: '#fff', fontSize: 16, fontWeight: '700' },
   link: { alignItems: 'center', padding: 14 },
   linkText: { color: colors.terracotta, fontWeight: '700', fontSize: 16 },
   note: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 16 },
